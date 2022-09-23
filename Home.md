@@ -139,7 +139,7 @@ Scheduled Task Backdoor | Adds additional action to an existing scheduled task |
 
 `SharPersist -t schtask -c "C:\Windows\System32\cmd.exe" -a "/c calc.exe" -n "Some Task" -m check`
 
-`SharPersist -t schtask -c "C:\Windows\System32\cmd.exe" -a "/c calc.exe" -n "Some Task" -m check -o hourly`
+`SharPersist -t schtask -c "C:\Windows\System32\cmd.exe" -a "/c calc.exe" -n "Some Task" -m check -o "hourly 2"`
 
 
 ## List Persistence Trigger Entries (List)
