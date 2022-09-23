@@ -2,7 +2,7 @@
 This persistence technique will create a new scheduled task based on the parameters specified by the user. In this module, you will provide a scheduled task name, and a system command to execute.
 
 # Privileges Required
-* Non-admin privileges (creating scheduled task that triggers hourly or daily)
+* Non-admin privileges (creating scheduled task that triggers hourly, daily, or every X minutes)
 * Admin privileges (creating scheduled task that triggers at logon)
 
 # Arguments/Options Required
@@ -11,7 +11,7 @@ This persistence technique will create a new scheduled task based on the paramet
 * <b>-a </b> - arguments to command to execute (if applicable)
 * <b>-n </b> - scheduled task name
 * <b>-m </b> - method (add, remove, check, list)
-* <b>-o </b> - optional add-on for frequency (logon, daily, hourly) if applicable
+* <b>-o </b> - optional add-on for frequency (logon, daily, hourly, minute) if applicable
 
 # Changed Made to Target System/Caveats
 ## Adding New Scheduled Task Persistence
@@ -29,6 +29,18 @@ This persistence technique will create a new scheduled task based on the paramet
 ## Adding New Scheduled Task Persistence Trigger (triggers at logon)
 
 `SharPersist -t schtask -c "C:\Windows\System32\cmd.exe" -a "/c calc.exe" -n "Some Task -m add -o logon`
+
+## Adding New Scheduled Task Persistence Trigger (Runs Scheduled Task every 2 hours)
+
+`SharPersist -t schtask -c "C:\Windows\System32\cmd.exe" -a "/c echo 123 >> c:\123.txt" -n "Some Task" -m add -o "hourly 2"` 
+
+## Adding New Scheduled Task Persistence Trigger (Runs Scheduled Task every 5 minutes)
+
+`SharPersist -t schtask -c "C:\Windows\System32\cmd.exe" -a "/c echo 123 >> c:\123.txt" -n "Some Task" -m add -o "minute 5"`
+
+## Adding New Scheduled Task Persistence Trigger (Runs Scheduled Task every 2 days)
+
+`SharPersist -t schtask -c "C:\Windows\System32\cmd.exe" -a "/c echo 123 >> c:\123.txt" -n "Some Task" -m add -o "daily 2"`
 
 ## Removing New Scheduled Task Persistence Trigger
 
