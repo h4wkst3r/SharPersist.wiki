@@ -54,7 +54,7 @@ Scheduled Task Backdoor | Adds additional action to an existing scheduled task |
 
 `SharPersist -t schtask -c "C:\Windows\System32\cmd.exe" -a "/c calc.exe" -n "Some Task -m add`
 
-`SharPersist -t schtask -c "C:\Windows\System32\cmd.exe" -a "/c calc.exe" -n "Some Task -m add -o hourly`
+`SharPersist -t schtask -c "C:\Windows\System32\cmd.exe" -a "/c calc.exe" -n "Some Task -m add -o "hourly 2"`
 
 
 ## Removing Persistence Triggers (Remove)
